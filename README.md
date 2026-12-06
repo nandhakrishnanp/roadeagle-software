@@ -1,7 +1,12 @@
 # RoadEagle software
 
-Runnable product code for the RoadEagle system. Research artifacts remain in
-`../research/`; documentation is in `../docs/`.
+**RoadEagle** is a drone-based road defect detection system, built as our
+**final-year project**. This repository holds the runnable software for the
+project — the FastAPI backend (inspection ingestion, Ollama verification,
+telemetry and stats), the Next.js web dashboard (map, inspections, analytics
+and live telemetry), and the Raspberry Pi onboard drone software (in
+progress). Research artifacts remain in `../research/`; documentation is in
+`../docs/`.
 
 ```
 software/
