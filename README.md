@@ -11,7 +11,7 @@ progress). Research artifacts remain in `../research/`; documentation is in
 ```
 software/
 ├── backend/     FastAPI API, SQLite, Ollama verification worker
-├── frontend/    web dashboard (to be created)
+├── frontend/    Next.js web dashboard
 └── droneRpi/    Raspberry Pi detector and telemetry sender (to be created)
 ```
 
@@ -20,7 +20,7 @@ software/
 | Component | Folder | Runs on | Status |
 |---|---|---|---|
 | Backend API | `backend/` | server / dev PC | Implemented — see `backend/README.md` |
-| Web dashboard | `frontend/` | not built
+| Web dashboard | `frontend/` | browser (dev PC) | Implemented — see `frontend/README.md` |
 | Onboard software | `droneRpi/` | Raspberry Pi 4B | Not started (benchmark script exists in `../research/src/benchmark/`) |
 
 ## Screenshots
