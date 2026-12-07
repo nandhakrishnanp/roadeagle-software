@@ -103,7 +103,7 @@ export function InspectionFilters({
         <SlidersHorizontal className="size-4" />
         Filters
         {activeCount > 0 && (
-          <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-brand px-1 text-xs font-semibold text-white">
+          <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-brand px-1 text-xs font-semibold text-neutral-900">
             {activeCount}
           </span>
         )}
@@ -147,7 +147,7 @@ export function InspectionFilters({
                     className={cn(
                       "rounded-full border px-3 py-1 text-sm transition-colors",
                       severity === ""
-                        ? "bg-brand text-white"
+                        ? "bg-brand text-neutral-900"
                         : "text-muted-foreground hover:bg-accent",
                     )}
                   >
@@ -161,7 +161,7 @@ export function InspectionFilters({
                       className={cn(
                         "rounded-full border px-3 py-1 text-sm capitalize transition-colors",
                         severity === s
-                          ? "bg-brand text-white"
+                          ? "bg-brand text-neutral-900"
                           : "text-muted-foreground hover:bg-accent",
                       )}
                     >

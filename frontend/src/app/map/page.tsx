@@ -19,7 +19,7 @@ function param(v: string | string[] | undefined): string | undefined {
 const bubbleClass = (active: boolean) =>
   cn(
     "inline-flex items-center gap-1.5 rounded-full border bg-background/90 px-3 py-1 text-sm shadow-sm backdrop-blur transition-colors hover:bg-accent",
-    active && "bg-brand text-white hover:bg-brand",
+    active && "bg-brand text-neutral-900 hover:bg-brand",
   );
 
 export default async function MapPage({

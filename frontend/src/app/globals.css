@@ -8,6 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -59,7 +60,7 @@
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
   /* Brand accent — change this one value to re-theme all accent spots */
-  --brand: #9d4edd;
+  --brand: #65a30d;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -112,7 +113,7 @@
   --chart-5: oklch(0.269 0 0);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary: oklch(0.646 0.222 142);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
@@ -129,6 +130,8 @@
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
   ::selection {
     background: var(--brand);
@@ -151,5 +154,137 @@
   }
   .maplibregl-ctrl-attrib-button {
     @apply bg-transparent! dark:invert;
+  }
+}
+
+/* ---- Landing page motion -------------------------------------------------
+   Keyframes + helpers used only by the marketing/landing sections at `/`.
+   Everything here is disabled under prefers-reduced-motion. */
+
+@keyframes landing-floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes landing-scan-y {
+  0% {
+    top: -22%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 104%;
+    opacity: 0;
+  }
+}
+@keyframes landing-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes landing-flow-dot {
+  from {
+    left: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  to {
+    left: calc(100% - 0.5rem);
+    opacity: 0;
+  }
+}
+@keyframes landing-progress-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes landing-dash-draw {
+  to {
+    stroke-dashoffset: -220;
+  }
+}
+@keyframes landing-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@layer utilities {
+  .animate-floaty {
+    animation: landing-floaty 5s ease-in-out infinite;
+  }
+  .animate-scan-y {
+    animation: landing-scan-y 4.8s ease-in-out infinite;
+  }
+  .animate-pop {
+    animation: landing-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-flow-dot {
+    animation: landing-flow-dot 2.6s linear infinite;
+  }
+  .animate-blink-soft {
+    animation: landing-blink 1.6s ease-in-out infinite;
+  }
+  .crack-line {
+    stroke-dasharray: 110;
+    animation: landing-dash-draw 7s linear infinite;
+  }
+}
+
+/* Scroll reveal (driven by components/landing/reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-floaty,
+  .animate-scan-y,
+  .animate-flow-dot,
+  .animate-blink-soft,
+  .crack-line {
+    animation: none;
   }
 }

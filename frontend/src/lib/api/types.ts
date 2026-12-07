@@ -76,6 +76,9 @@ export interface Page<T> {
   offset: number;
 }
 
+/** Paginated inspections response (used by map + inspections pages). */
+export type InspectionPage = Page<InspectionSummary>;
+
 export interface StatsSummary {
   inspections: number;
   boxes: number;

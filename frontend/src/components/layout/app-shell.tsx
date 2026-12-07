@@ -46,8 +46,8 @@ function ThemeToggle() {
 
 function Brand() {
   return (
-    <Link href="/map" className="flex items-center gap-2.5 px-1">
-      <span className="flex size-9 items-center justify-center rounded-lg bg-brand text-white">
+    <Link href="/" className="flex items-center gap-2.5 px-1">
+      <span className="flex size-9 items-center justify-center rounded-lg bg-brand text-neutral-900">
         <DroneLogo className="size-6" />
       </span>
       <span className="text-sm font-semibold">RoadEagle</span>
@@ -57,6 +57,11 @@ function Brand() {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+
+  // Landing page renders full-bleed with its own header/footer.
+  if (pathname === "/") {
+    return <main className="min-h-screen w-full">{children}</main>;
+  }
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
